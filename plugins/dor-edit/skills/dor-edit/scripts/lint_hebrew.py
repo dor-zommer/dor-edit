@@ -16,6 +16,8 @@
   שמרכאה יתומה אחת לא משבשת את כל הזוגות שאחריה, וציטוט רשאי לחצות שורה.
 - --draft draft.txt: הציטוטים של הטיוטה המקורית מוכרים גם כשה-newText מכיל
   רק שבר של ציטוט (בלי המרכאות שלו), וגם כשהעוגן של הרשומה יושב בתוך ציטוט.
+- lefi: המילה "לפי" בגוף (הנחיית דור, דצמבר 2026: "לפי" לא נכתב). הפרה
+  חוסמת מחוץ לציטוט; לא חלה על report* (נכבית יחד עם research_narration).
 - research_narration ("מטבח המחקר בגוף", SKILL.md שלב 3א): אזהרה בלבד, תחת
   warnings, לא משפיעה על ה-exit code (כמו in_quote_review). כבויה כברירת מחדל
   לקבצים ששמם מתחיל ב-report (שם הניסוחים האלה במקומם); --narration /
@@ -76,6 +78,9 @@ NARRATION = [
     "במסמך שבידינו", "משלימים את התמונה",
 ]
 NARRATION_REPEATED = {"לפי הפרוטוקול": 1}  # ביטוי -> מספר המופעים המותר
+
+# "לפי" כמילה עצמאית (לא "כלפי"), כולל ו' החיבור
+LEFI = re.compile(rf"(?<![{HEBREW}])ו?לפי(?![{HEBREW}])")
 
 # מרכאות ישרות כפולות בסביבה עברית: תו עברי בטווח 3 תווים לפני או אחרי
 STRAIGHT_QUOTE = re.compile(rf'(?:[{HEBREW}][^\n"]{{0,2}}"|"[^\n"]{{0,2}}[{HEBREW}])')
@@ -206,6 +211,8 @@ def lint_text(text, source="", draft_quotes=None, force_in_quote=False, narratio
             add("blacklist", m.start(), m.end())
 
     if narration:
+        for m in LEFI.finditer(clean):
+            add("lefi", m.start(), m.end())
         for phrase in NARRATION:
             for m in re.finditer(re.escape(phrase), clean):
                 if not quoted(m.start(), m.end()):
