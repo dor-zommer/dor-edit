@@ -47,7 +47,7 @@ description: עורך רוח - עריכה עיתונאית מלאה של טיו�
 
 - author של כל הצעה: `דור זומר`. טיפוגרפיה: Alef, גוף 14 (מובנה ב-build_docx.py).
 - חשבון העלאה: `dor.zommer@shakuf.co.il`. תיקיית עבודה: `~/Documents/המקום/עריכה/<שם-קצר>/`.
-- נתיב סקריפטים בראש כל בלוק bash: `DE=$(ls -d ~/.claude/plugins/cache/dor-private-plugins/dor-edit/*/skills/dor-edit 2>/dev/null | sort -V | tail -1); DE=${DE:-~/.claude/skills/dor-edit}`
+- נתיב סקריפטים בראש כל בלוק bash: `DE=$(find ~/.claude/plugins ~/.claude/skills -path "*/skills/dor-edit/scripts/lint_hebrew.py" 2>/dev/null | sort -V | tail -1); DE=$(dirname "$(dirname "${DE:-/x/x/x}")")` (או `scripts/` ביחס לתיקיית הסקיל, כשהיא ידועה)
 
 ## הרצף
 
