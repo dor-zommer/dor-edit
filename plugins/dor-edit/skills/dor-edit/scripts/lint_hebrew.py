@@ -22,6 +22,8 @@
   אסור לתת בו או בניסוח אחר קרדיט לכלי תקשורת על עובדה ידועה או על עבודה של
   המערכת. הפרה חוסמת מחוץ לציטוט; לא חלה על report* (נכבית יחד עם
   research_narration).
+- voice_tell (אזהרה): דפוסים שמסגירים טיוטה של מכונה (voice-rules.md סעיף ג):
+  "ובכל זאת", "לעומת זאת", "זו לא X אלא Y", "כלומר" מעל פעמיים ועוד.
 - research_narration ("מטבח המחקר בגוף", SKILL.md שלב 3א): אזהרה בלבד, תחת
   warnings, לא משפיעה על ה-exit code (כמו in_quote_review). כבויה כברירת מחדל
   לקבצים ששמם מתחיל ב-report (שם הניסוחים האלה במקומם); --narration /
@@ -98,6 +100,12 @@ MEDIA_OUTLETS = [
 _ATTRIB = r"(?:ו?לפי|ו?על פי|כפי ש(?:דווח|פורסם|נחשף|חשף|חשפה|חשפו|דיווח|דיווחה|דיווחו|פרסם|פרסמה|פרסמו))"
 _REPORT_WORDS = r"(?:ה?פרסומים|ה?פרסום|ה?דיווחים|ה?דיווח|דיווח של|כתבה של|תחקיר של)"
 _OUTLETS = "|".join(sorted((re.escape(o) for o in MEDIA_OUTLETS), key=len, reverse=True))
+# דפוסים שמסגירים טיוטה של מכונה (voice-rules.md סעיף ג) - אזהרות
+VOICE_TELLS = ["ובכל זאת", "לעומת זאת", "ולא מהיום", "בסופו של דבר", "הסיפור מתחיל",
+               "ראוי לפרט", "כדאי לדייק", "חשוב להבין", "מה שמעלה את השאלה"]
+NOT_X_BUT_Y = re.compile(rf"(?<![{HEBREW}])(?:זו|זה|זאת|הוא|היא|הם|הן)\s+לא\s+[^.!?\n]{{1,60}}?,?\s+אלא\s")
+KLOMAR = re.compile(rf"(?<![{HEBREW}])כלומר(?![{HEBREW}])")
+KLOMAR_MAX = 2
 _LEAD = rf"(?<![{HEBREW}]){_ATTRIB}\s+(?:[^\s.,;:]+\s+){{0,3}}?(?:ב-?|ה|ל)?[\"״]?"
 # שם של כלי תקשורת - הפרה חוסמת
 MEDIA_CREDIT = re.compile(rf"{_LEAD}(?:{_OUTLETS})(?![א-תA-Za-z])")
@@ -236,6 +244,19 @@ def lint_text(text, source="", draft_quotes=None, force_in_quote=False, narratio
     if narration:
         for m in MEDIA_CREDIT.finditer(clean):
             add("media_credit", m.start(), m.end())
+        for phrase in VOICE_TELLS:
+            for m in re.finditer(re.escape(phrase), clean):
+                if not quoted(m.start(), m.end()):
+                    add("voice_tell", m.start(), m.end(), warnings)
+        for m in NOT_X_BUT_Y.finditer(clean):
+            if not quoted(m.start(), m.end()):
+                add("voice_tell", m.start(), m.end(), warnings)
+        for m in KLOMAR.finditer(clean):
+            if quoted(m.start(), m.end()):
+                continue
+            repeat_counter["כלומר"] = repeat_counter.get("כלומר", 0) + 1
+            if repeat_counter["כלומר"] > KLOMAR_MAX:
+                add("voice_tell", m.start(), m.end(), warnings)
         for m in MEDIA_CREDIT_CHECK.finditer(clean):
             if not quoted(m.start(), m.end()):
                 add("media_credit_check", m.start(), m.end(), warnings)

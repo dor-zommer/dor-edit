@@ -103,6 +103,14 @@ class Narration(unittest.TestCase):
         self.assertNotIn("media_credit", k)
         self.assertEqual([x["type"] for x in w], ["media_credit_check"])
 
+    def test_voice_tells_warn(self):
+        _, _, w = kinds("זו לא מחווה ספונטנית של ערוץ, אלא שיתוף פעולה. ובכל זאת, היא ממשיכה.")
+        self.assertEqual(len([x for x in w if x["type"] == "voice_tell"]), 2)
+        _, _, w = kinds("כלומר א. כלומר ב. כלומר ג.")
+        self.assertEqual(len([x for x in w if x["type"] == "voice_tell"]), 1)
+        k, _, w = kinds('הוא אמר: "זו לא טעות, אלא מדיניות"')
+        self.assertEqual([x for x in w if x["type"] == "voice_tell"], [])
+
     def test_media_credit_quote_and_report_exempt(self):
         k, _, _ = kinds('היא אמרה: "לפי הארץ זה נגמר"')
         self.assertNotIn("media_credit", k)
