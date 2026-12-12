@@ -77,17 +77,28 @@ class Narration(unittest.TestCase):
         self.assertTrue(all(x["type"] == "research_narration" for x in w))
 
     def test_protocol_repeated(self):
-        _, _, w = kinds("לפי הפרוטוקול א. ")
+        k, _, w = kinds("לפי הפרוטוקול א. ")
         self.assertEqual(w, [])
+        self.assertIn("lefi", k)
         _, _, w = kinds("לפי הפרוטוקול א. לפי הפרוטוקול ב.")
         self.assertEqual(len(w), 1)
+
+    def test_lefi_flagged_but_not_klapei(self):
+        k, _, _ = kinds("ולפי החברה, התקציב לא השתנה.")
+        self.assertIn("lefi", k)
+        k, _, _ = kinds("הביקורת כלפי החברה נמשכה.")
+        self.assertNotIn("lefi", k)
+        k, _, _ = kinds('היא אמרה: "לפי מה שידוע לי"')
+        self.assertNotIn("lefi", k)
+        k, _, _ = kinds("לפי החברה", narration=False)
+        self.assertNotIn("lefi", k)
 
     def test_protocol_repeated_across_records(self):
         edits = [{"type": "insertion", "anchor": "a", "newText": "לפי הפרוטוקול א"},
                  {"type": "insertion", "anchor": "b", "newText": "לפי הפרוטוקול ב"}]
         code, out = self.run_cli("edits.json", json.dumps(edits, ensure_ascii=False))
         self.assertEqual(out["warnings"]["count"], 1)
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 1)  # "לפי" בגוף חוסם (דצמבר 2026)
 
     def test_quoted_not_flagged(self):
         _, _, w = kinds('הוא אמר: "בדקנו הכל"')
