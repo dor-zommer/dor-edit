@@ -111,6 +111,17 @@ class Narration(unittest.TestCase):
         k, _, w = kinds('הוא אמר: "זו לא טעות, אלא מדיניות"')
         self.assertEqual([x for x in w if x["type"] == "voice_tell"], [])
 
+    def test_vav_glue_warns(self):
+        def vav(text):
+            _, _, w = kinds(text)
+            return [x["match"] for x in w if x["type"] == "vav_glue"]
+        self.assertEqual(vav("ובתחילת החודש היא פרסמה מכרז."), ["ובתחילת"])
+        self.assertEqual(vav("ועדת הכספים דנה בכך. וכאילו לא די בכך, היא אישרה."), [])
+        self.assertEqual(vav("היא פרסמה מכרז, והעלתה את התקרה, וקבעה ציון."), ["וקבעה"])
+        self.assertEqual(vav('הוא אמר: "ובכן, ניפגש"'), [])
+        long_text = " ".join(["החברה פרסמה מכרז, והשר כתב מכתב."] * 10)
+        self.assertTrue(len(vav(long_text)) >= 1)
+
     def test_media_credit_quote_and_report_exempt(self):
         k, _, _ = kinds('היא אמרה: "לפי הארץ זה נגמר"')
         self.assertNotIn("media_credit", k)

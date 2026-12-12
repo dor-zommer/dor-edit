@@ -22,6 +22,8 @@
   אסור לתת בו או בניסוח אחר קרדיט לכלי תקשורת על עובדה ידועה או על עבודה של
   המערכת. הפרה חוסמת מחוץ לציטוט; לא חלה על report* (נכבית יחד עם
   research_narration).
+- vav_glue (אזהרה): ו׳ החיבור כדבק - משפט שנפתח ב-ו׳, יותר מצירוף ", ו..." אחד במשפט,
+  או יותר מצירוף אחד כזה ל-100 מילים בטקסט (voice-rules.md כלל 21א).
 - voice_tell (אזהרה): דפוסים שמסגירים טיוטה של מכונה (voice-rules.md סעיף ג):
   "ובכל זאת", "לעומת זאת", "זו לא X אלא Y", "כלומר" מעל פעמיים ועוד.
 - research_narration ("מטבח המחקר בגוף", SKILL.md שלב 3א): אזהרה בלבד, תחת
@@ -106,6 +108,13 @@ VOICE_TELLS = ["ובכל זאת", "לעומת זאת", "ולא מהיום", "ב�
 NOT_X_BUT_Y = re.compile(rf"(?<![{HEBREW}])(?:זו|זה|זאת|הוא|היא|הם|הן)\s+לא\s+[^.!?\n]{{1,60}}?,?\s+אלא\s")
 KLOMAR = re.compile(rf"(?<![{HEBREW}])כלומר(?![{HEBREW}])")
 KLOMAR_MAX = 2
+# ו׳ החיבור כדבק (voice-rules.md כלל 21א). בקורפוס 2021-2025: כ-0.8 צירופי ", ו" ל-100 מילים,
+# 2% מהמשפטים נפתחים בו׳; טיוטה שנפסלה: 1.9 ל-100 מילים.
+VAV_JOIN = re.compile(rf",\s*(ו[{HEBREW}]{{2,}})")
+VAV_START_NOUNS = ("ועד", "ועדה", "ועדת", "ועדות", "ועידה", "ועידת", "וידאו", "ווטסאפ", "ותיק",
+                   "ותיקים", "ותיקה", "ויכוח", "וילה", "וושינגטון", "ויזה", "ורד", "וולט", "ויקיפדיה")
+VAV_START_ALLOWED = ("וכאילו",)
+VAV_PER_100_WORDS = 1.0
 _LEAD = rf"(?<![{HEBREW}]){_ATTRIB}\s+(?:[^\s.,;:]+\s+){{0,3}}?(?:ב-?|ה|ל)?[\"״]?"
 # שם של כלי תקשורת - הפרה חוסמת
 MEDIA_CREDIT = re.compile(rf"{_LEAD}(?:{_OUTLETS})(?![א-תA-Za-z])")
@@ -257,6 +266,23 @@ def lint_text(text, source="", draft_quotes=None, force_in_quote=False, narratio
             repeat_counter["כלומר"] = repeat_counter.get("כלומר", 0) + 1
             if repeat_counter["כלומר"] > KLOMAR_MAX:
                 add("voice_tell", m.start(), m.end(), warnings)
+        # ו׳ החיבור: פתיחת משפט, יותר מצירוף אחד במשפט, וצפיפות כוללת
+        words = max(1, len(re.findall(rf"[{HEBREW}A-Za-z0-9]+", clean)))
+        vav_allowed = max(2, int(words * VAV_PER_100_WORDS / 100))
+        vav_seen = 0
+        for sm in re.finditer(r"[^.!?\n]+", clean):
+            sent = sm.group(0)
+            lead = re.match(rf"\s*[\"״'(]*(ו[{HEBREW}]+)", sent)
+            if lead and not quoted(sm.start() + lead.start(1), sm.start() + lead.end(1)):
+                w = lead.group(1)
+                if w not in VAV_START_NOUNS and not w.startswith(VAV_START_ALLOWED) and not w.startswith("ועד"):
+                    add("vav_glue", sm.start() + lead.start(1), sm.start() + lead.end(1), warnings)
+            joins = [j for j in VAV_JOIN.finditer(sent)
+                     if not quoted(sm.start() + j.start(1), sm.start() + j.end(1))]
+            for i, j in enumerate(joins):
+                vav_seen += 1
+                if i >= 1 or vav_seen > vav_allowed:
+                    add("vav_glue", sm.start() + j.start(1), sm.start() + j.end(1), warnings)
         for m in MEDIA_CREDIT_CHECK.finditer(clean):
             if not quoted(m.start(), m.end()):
                 add("media_credit_check", m.start(), m.end(), warnings)
