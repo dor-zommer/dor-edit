@@ -79,26 +79,42 @@ class Narration(unittest.TestCase):
     def test_protocol_repeated(self):
         k, _, w = kinds("לפי הפרוטוקול א. ")
         self.assertEqual(w, [])
-        self.assertIn("lefi", k)
+        self.assertEqual(k, [])
         _, _, w = kinds("לפי הפרוטוקול א. לפי הפרוטוקול ב.")
         self.assertEqual(len(w), 1)
 
-    def test_lefi_flagged_but_not_klapei(self):
-        k, _, _ = kinds("ולפי החברה, התקציב לא השתנה.")
-        self.assertIn("lefi", k)
-        k, _, _ = kinds("הביקורת כלפי החברה נמשכה.")
-        self.assertNotIn("lefi", k)
-        k, _, _ = kinds('היא אמרה: "לפי מה שידוע לי"')
-        self.assertNotIn("lefi", k)
-        k, _, _ = kinds("לפי החברה", narration=False)
-        self.assertNotIn("lefi", k)
+    def test_lefi_allowed(self):
+        for t in ["ולפי החברה, התקציב לא השתנה.", "לפי החוק, הוועדה חייבת לדון.",
+                  "לפי נתוני הלמ״ס, השיעור עלה.", "הביקורת כלפי החברה נמשכה."]:
+            k, _, _ = kinds(t)
+            self.assertNotIn("media_credit", k, t)
+
+    def test_media_credit_flagged(self):
+        for t in ["לפי הארץ, החברה הוציאה 20 מיליון.",
+                  "על פי דיווח בכלכליסט, התקציב גדל.",
+                  "כפי שפורסם בגלובס, המכרז הוכרע.",
+                  "לפי ״דה מרקר״ החוזה חודש.",
+                  "כפי שדיווח אתמול ynet, הוחלט."]:
+            k, _, _ = kinds(t)
+            self.assertIn("media_credit", k, t)
+
+    def test_report_words_warn(self):
+        k, _, w = kinds("לפי הפרסומים, השר ביקש לצמצם.")
+        self.assertNotIn("media_credit", k)
+        self.assertEqual([x["type"] for x in w], ["media_credit_check"])
+
+    def test_media_credit_quote_and_report_exempt(self):
+        k, _, _ = kinds('היא אמרה: "לפי הארץ זה נגמר"')
+        self.assertNotIn("media_credit", k)
+        k, _, _ = kinds("לפי הארץ", narration=False)
+        self.assertNotIn("media_credit", k)
 
     def test_protocol_repeated_across_records(self):
         edits = [{"type": "insertion", "anchor": "a", "newText": "לפי הפרוטוקול א"},
                  {"type": "insertion", "anchor": "b", "newText": "לפי הפרוטוקול ב"}]
         code, out = self.run_cli("edits.json", json.dumps(edits, ensure_ascii=False))
         self.assertEqual(out["warnings"]["count"], 1)
-        self.assertEqual(code, 1)  # "לפי" בגוף חוסם (דצמבר 2026)
+        self.assertEqual(code, 0)  # "לפי" מותר; רק קרדיט לכלי תקשורת חוסם
 
     def test_quoted_not_flagged(self):
         _, _, w = kinds('הוא אמר: "בדקנו הכל"')
