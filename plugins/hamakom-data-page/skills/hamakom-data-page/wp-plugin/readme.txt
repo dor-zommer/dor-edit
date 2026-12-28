@@ -1,4 +1,4 @@
-=== המקום — עמוד נתונים (סקאפולד תוסף) ===
+=== המקום - עמוד נתונים (סקאפולד תוסף) ===
 גרסה: 1.0.0
 
 מה זה
@@ -15,11 +15,12 @@
 
 מבנה
 -----
-hamakom-<slug>.php        — השורטקוד (פולט iframe בלבד)
-app/index.html            — העמוד המלא, עצמאי (מהטמפלייט של הסקיל)
-app/*.geojson, *.json     — נתוני המפה/הסיקור (נטענים יחסית מתוך app/)
-app/layers/               — שכבות מפה (אם יש)
-app/vendor/leaflet/       — עותק מקומי של Leaflet (ללא CDN; לשכתב את ה-refs ב-index.html)
+hamakom-<slug>.php        - השורטקוד (פולט iframe בלבד)
+app/index.html            - העמוד המלא, עצמאי (מהטמפלייט של הסקיל)
+app/tokens.css, app/fonts/   - הצבעים והפונטים של מערכת העיצוב (ראו SKILL.md, "עיצוב")
+app/*.geojson, *.json     - נתוני המפה/הסיקור (נטענים יחסית מתוך app/)
+app/layers/               - שכבות מפה (אם יש)
+app/vendor/leaflet/       - עותק מקומי של Leaflet (ללא CDN; לשכתב את ה-refs ב-index.html)
 
 אריזה
 -----
@@ -34,7 +35,7 @@ cd wp-plugin && zip -rq ../hamakom-<slug>.zip hamakom-<slug>
 
 למה iframe
 ----------
-בידוד CSS/JS מוחלט מול JNews/WPBakery/WP-Rocket — אפס מלחמות !important, אפס
+בידוד CSS/JS מוחלט מול JNews/WPBakery/WP-Rocket - אפס מלחמות !important, אפס
 התנגשות עם בלוקים אחרים. שטח תקיפה = קובץ סטטי בלבד.
 
 תלויות חיצוניות תקינות שנותרות: אריחי מפה מ-CartoDB, גופנים מ-Google Fonts.
