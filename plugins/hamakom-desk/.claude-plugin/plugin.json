@@ -1,6 +1,6 @@
 {
   "name": "hamakom-desk",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "description": "ניהול מערכת ואסטרטגיה ל'המקום הכי חם בגיהנום': סנכרון וורדפרס ונושן (hamakom-investigations-sync), ליינאפ שבועי (hamakom-weekly-lineup), וניתוח DNA מערכתי ופערי סיקור (site-strategist). הניוזלטר עבר לפלאגין hamakom-newsletter בריפו hamakom-marketing.",
   "author": {
     "name": "Dor Zommer / Ha-Makom",

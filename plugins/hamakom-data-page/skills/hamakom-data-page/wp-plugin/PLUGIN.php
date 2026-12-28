@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: המקום — <שם העמוד> · <תיאור קצר>
- * Description: עמוד נתונים אינטראקטיבי (scrollytelling). מוטמע ב-iframe מבודד — אינו משפיע על עיצוב התבנית ואינו מושפע ממנה. שורטקוד: [SHORTCODE]
+ * Plugin Name: המקום - <שם העמוד> · <תיאור קצר>
+ * Description: עמוד נתונים אינטראקטיבי (scrollytelling). מוטמע ב-iframe מבודד - אינו משפיע על עיצוב התבנית ואינו מושפע ממנה. שורטקוד: [SHORTCODE]
  * Version: 1.0.0
  * Author: המקום הכי חם בגיהנום
  *
@@ -9,7 +9,7 @@
  *   1. שנה את שם הקובץ ושם התיקייה (למשל hamakom-<slug>/hamakom-<slug>.php).
  *   2. החלף בכל הקובץ: SHORTCODE → שם השורטקוד (למשל hamakom_<slug>),
  *      ו-hmk_data_ → קידומת ייחודית (למשל hmk_<slug>_).
- *   3. שים את העמוד תחת app/index.html + נתונים + vendor/leaflet (Leaflet מקומי, לא CDN).
+ *   3. שים את העמוד תחת app/index.html + tokens.css + fonts/ + נתונים + vendor/leaflet (Leaflet מקומי, לא CDN).
  *
  * iframe ולא scoping: בידוד CSS/JS מוחלט מול JNews/WPBakery/WP-Rocket (אפס מלחמות
  * !important), ושטח תקיפה = קובץ סטטי (אין DB, אין קלט משתמש, אין PHP דינמי מעבר
@@ -68,12 +68,12 @@ if ( ! function_exists( 'hmk_data_shortcode' ) ) :
 		<div id="<?php echo esc_attr( $id ); ?>" class="hmk-data-embed" style="<?php echo esc_attr( $wrap_style ); ?>">
 			<iframe
 				src="<?php echo $src; // already esc_url'd ?>"
-				title="<עמוד נתונים — המקום>"
+				title="<עמוד נתונים - המקום>"
 				loading="lazy"
 				scrolling="yes"
 				sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
 				referrerpolicy="no-referrer-when-downgrade"
-				style="display:block;width:100%;height:<?php echo esc_attr( $height ); ?>;border:0;margin:0;background:#faf9f5;"
+				style="display:block;width:100%;height:<?php echo esc_attr( $height ); ?>;border:0;margin:0;background:#FFFFFF;"
 			></iframe>
 		</div>
 		<style>

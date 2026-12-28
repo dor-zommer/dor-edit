@@ -3,88 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ליינאפ שבועי — המקום הכי חם בגיהנום</title>
+<title>ליינאפ שבועי: המקום הכי חם בגיהנום</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Suez+One&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap');
-  :root{ color-scheme:light; --bg:#faf9f5; --card:#ffffff; --ink:#141413; --muted:#6f6d64; --line:#e8e6dc;
-         --accent:#d97757; --pub:#788c5d; --pubbg:#eef1e7; --wip:#8e6fa8; --wipbg:#efeaf5;
-         --idea:#d97757; --ideabg:#f9ebe5; --amber:#b4710c; --amberbg:#fbf1e2; --red:#d97757; }
+  /* הצבעים ממערכת העיצוב (design-system/tokens.json), ערכות editorial-light ו-editorial. לא מוסיפים כאן צבעים.
+     Graphik נטען רק במכשיר שהוא מותקן בו. אצל כל השאר Assistant. */
+  @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap');
+  :root{ color-scheme:light; --bg:#FFFFFF; --surface:#F3F1EA; --surface-raised:#EBE8E0; --line:#E3E1D8; --line-strong:#CFC8BA; --edge:#B5B2A8; --ink:#141413; --ink-soft:#5C594F; --ink-faint:#63625B; --button-strong:#C2562F; --button-strong-hover:#B14C28; --on-action:#FFFFFF; --status-active:#446486; --status-waiting:#7E5C00; --status-urgent:#B0362A; --status-done:#4F5E38; }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ color-scheme:dark; --bg:#14140F; --surface:#1C1C17; --surface-raised:#22221C; --line:#2E2E27; --line-strong:#3A3A32; --edge:#5C594F; --ink:#F2F0E8; --ink-soft:#B5B5B0; --ink-faint:#9B988E; --button-strong:#C2562F; --button-strong-hover:#B14C28; --on-action:#FFFFFF; --status-active:#8FAED0; --status-waiting:#E3C766; --status-urgent:#B0362A; --status-done:#A9B98E; } }
+  :root[data-theme="dark"]{ color-scheme:dark; --bg:#14140F; --surface:#1C1C17; --surface-raised:#22221C; --line:#2E2E27; --line-strong:#3A3A32; --edge:#5C594F; --ink:#F2F0E8; --ink-soft:#B5B5B0; --ink-faint:#9B988E; --button-strong:#C2562F; --button-strong-hover:#B14C28; --on-action:#FFFFFF; --status-active:#8FAED0; --status-waiting:#E3C766; --status-urgent:#B0362A; --status-done:#A9B98E; }
   *{ box-sizing:border-box; }
-  body{ font-family:"IBM Plex Sans Hebrew","Heebo","Assistant","Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:transparent; margin:0; padding:6px 2px 22px; }
-  h1,h2,h3{ font-family:"Suez One","Heebo",Georgia,serif; }
-  header{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
-  h1{ font-size:19px; margin:0; font-weight:800; }
-  .sub{ color:var(--muted); font-size:13px; margin-top:4px; }
-  .filters{ display:flex; gap:8px; }
-  .chip{ display:inline-flex; align-items:center; gap:6px; font-size:13px; border:1px solid var(--line); background:var(--card);
-         padding:6px 11px; border-radius:999px; cursor:pointer; user-select:none; }
-  .chip.pub b{ color:var(--pub); } .chip.wip b{ color:var(--wip); }
-  .nav{ display:flex; align-items:center; gap:6px; margin-bottom:12px; }
-  .nav button{ font-family:inherit; font-size:13px; border:1px solid var(--line); background:var(--card); color:var(--ink);
-               padding:6px 12px; border-radius:8px; cursor:pointer; }
-  .nav button:hover{ border-color:#cfc9c0; }
-  .nav #cur{ font-weight:700; }
-  .nav .range{ color:var(--muted); font-size:12px; margin-inline-start:6px; }
-  .grid{ display:flex; flex-direction:row; gap:0; overflow-x:auto; padding-bottom:8px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
-  .grid::-webkit-scrollbar{ height:8px; } .grid::-webkit-scrollbar-thumb{ background:var(--line); border-radius:8px; }
-  .col{ flex:1 1 0; min-width:185px; padding:8px; border-inline-start:1px solid var(--line); }
+  body{ font:400 14px/1.45 "Graphik HLAR",Assistant,system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:16px; }
+  header{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  h1{ font-size:22px; line-height:1.2; margin:0; font-weight:700; }
+  .sub{ color:var(--ink-soft); font-size:14px; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ display:inline-flex; align-items:center; gap:7px; min-height:36px; font-size:14px; border:1px solid var(--edge); background:var(--bg);
+         padding:0 12px; border-radius:999px; cursor:pointer; user-select:none; }
+  .chip b{ font-variant-numeric:tabular-nums; }
+  .chip input{ accent-color:var(--button-strong); margin:0; }
+  .nav{ display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .nav button{ font:inherit; font-weight:600; min-height:36px; border:1px solid var(--edge); background:var(--bg); color:var(--ink);
+               padding:0 14px; border-radius:999px; cursor:pointer; }
+  .nav button:hover{ border-color:var(--ink); }
+  .nav .range{ color:var(--ink-soft); margin-inline-start:6px; font-variant-numeric:tabular-nums; }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .grid{ display:flex; flex-direction:row; gap:0; overflow-x:auto; border:1px solid var(--line-strong); border-radius:8px; background:var(--bg); }
+  .col{ flex:1 1 0; min-width:190px; padding:8px; border-inline-start:1px solid var(--line); }
   .col:first-child{ border-inline-start:none; }
-  .col.today{ background:#fff6f2; }
-  .colh{ text-align:center; font-size:12px; color:var(--muted); padding:5px 2px 8px; border-bottom:2px solid var(--line); margin-bottom:9px; }
-  .colh b{ display:block; font-size:14px; color:var(--ink); font-weight:700; }
-  .colh.today{ border-bottom-color:var(--red); } .colh.today b{ color:var(--red); }
-  .card{ background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:9px 10px; margin-bottom:9px; cursor:grab; }
+  .col.today{ background:var(--surface); }
+  .colh{ text-align:center; font-size:13px; color:var(--ink-soft); padding:5px 2px 8px; border-bottom:1px solid var(--line-strong); margin-bottom:9px; }
+  .colh b{ display:block; font-size:16px; color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+  .colh.today{ color:var(--ink); font-weight:700; border-bottom:2px solid var(--ink); }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:8px; cursor:grab; }
+  .col.today .card{ background:var(--bg); }
   .card:active{ cursor:grabbing; } .card.dragging{ opacity:.45; }
-  .col.dropok{ background:#eef7f0; box-shadow:inset 0 0 0 2px var(--pub); border-radius:8px; }
-  #toast{ position:fixed; inset-inline-start:50%; bottom:18px; transform:translateX(50%); background:#1b1a18; color:#fff;
-          font-size:13px; padding:8px 14px; border-radius:999px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:9; }
-  #toast.show{ opacity:.95; }
-  .nav #addBtn{ background:var(--red); color:#fff; border-color:var(--red); font-weight:700; margin-inline-start:auto; }
-  #modal{ position:fixed; inset:0; background:rgba(27,26,24,.45); display:flex; align-items:center; justify-content:center; z-index:8; }
+  .col.dropok{ background:var(--surface-raised); outline:2px dashed var(--ink); outline-offset:-3px; }
+  .card a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; line-height:1.4; display:block; }
+  .card a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .meta{ color:var(--ink-soft); font-size:12px; margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .meta select{ font:inherit; border:1px solid var(--edge); border-radius:4px; background:var(--bg);
+                color:var(--ink); padding:3px 5px; cursor:pointer; max-width:112px; }
+  .meta select.selStatus{ font-weight:600; }
+  /* מצב: תמיד סימן ומילה. עיגול ריק, חצי, מקווקו, מלא עם וי */
+  .st{ display:inline-block; flex:none; width:12px; height:12px; border-radius:50%; border:1.5px solid currentColor; }
+  .st.idea{ color:var(--ink-faint); }
+  .st.wip{ color:var(--status-active); background:linear-gradient(90deg,currentColor 50%,transparent 50%); }
+  .st.ready{ color:var(--status-waiting); border-style:dashed; }
+  .st.pub{ color:var(--status-done); border:0; background:currentColor; position:relative; }
+  .st.pub::after{ content:""; position:absolute; inset-block-start:2.5px; left:4.2px; width:3px; height:5.5px; border:solid var(--bg); border-width:0 1.6px 1.6px 0; transform:rotate(45deg); }
+  .pill{ display:inline-flex; align-items:center; gap:5px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .empty{ color:var(--ink-faint); font-size:12px; text-align:center; padding:12px 0; }
+  #toast{ position:fixed; inset-inline-start:50%; bottom:18px; transform:translateX(50%); background:var(--ink); color:var(--bg);
+          padding:9px 16px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:9; }
+  #toast.show{ opacity:1; }
+  .nav #addBtn, .mact .primary{ background:var(--button-strong); color:var(--on-action); border-color:var(--button-strong); }
+  .nav #addBtn{ margin-inline-start:auto; }
+  .nav #addBtn:hover, .mact .primary:hover{ background:var(--button-strong-hover); border-color:var(--button-strong-hover); }
+  #modal{ position:fixed; inset:0; background:rgba(20,20,19,.6); display:flex; align-items:center; justify-content:center; z-index:8; }
   #modal[hidden]{ display:none; }
-  .mbox{ background:#fff; border-radius:14px; padding:18px; width:min(420px,92vw); box-shadow:0 12px 40px rgba(0,0,0,.18); }
-  .mbox h2{ font-size:15px; margin:0 0 12px; font-weight:800; }
-  .mbox input[type=text], .mbox textarea{ width:100%; font-family:inherit; font-size:13px; border:1px solid var(--line);
-        border-radius:9px; padding:8px 10px; margin-bottom:9px; background:#fff; color:var(--ink); }
-  .mrow{ display:flex; gap:7px; margin-bottom:12px; flex-wrap:wrap; }
-  .mrow select, .mrow input[type=date]{ font-family:inherit; font-size:12px; border:1px solid var(--line); border-radius:8px;
-        padding:6px 8px; background:#fff; color:var(--ink); flex:1; min-width:110px; }
-  .mact{ display:flex; gap:8px; justify-content:flex-start; }
-  .mact button{ font-family:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink);
-        padding:7px 16px; border-radius:9px; cursor:pointer; }
-  .mact .primary{ background:var(--red); color:#fff; border-color:var(--red); font-weight:700; }
+  .mbox{ background:var(--bg); border:1px solid var(--edge); border-radius:10px; padding:20px; width:min(440px,92vw); }
+  .mbox h2{ font-size:18px; line-height:1.3; margin:0 0 14px; font-weight:700; }
+  .mbox input[type=text], .mbox textarea{ width:100%; font:inherit; border:1px solid var(--edge);
+        border-radius:4px; padding:9px 10px; margin-bottom:10px; background:var(--bg); color:var(--ink); }
+  .mrow{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .mrow select, .mrow input[type=date]{ font:inherit; border:1px solid var(--edge); border-radius:4px;
+        padding:7px 8px; background:var(--bg); color:var(--ink); flex:1; min-width:110px; }
+  .mact{ display:flex; gap:8px; }
+  .mact button{ font:inherit; font-weight:600; min-height:40px; border:1px solid var(--edge); background:var(--bg); color:var(--ink);
+        padding:0 18px; border-radius:999px; cursor:pointer; }
   .mact .primary:disabled{ opacity:.55; }
-  .card a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:12.5px; line-height:1.4; display:block; }
-  .card a:hover{ text-decoration:underline; }
-  .meta{ color:var(--muted); font-size:11px; margin-top:7px; display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
-  .meta select{ font-family:inherit; font-size:10.5px; border:1px solid var(--line); border-radius:7px; background:#fff;
-                color:var(--ink); padding:2px 5px; cursor:pointer; max-width:104px; }
-  .meta select.selStatus{ font-weight:700; }
-  .meta .typ{ font-size:10.5px; }
-  .pill{ font-size:10px; font-weight:700; padding:1px 8px; border-radius:999px; white-space:nowrap; }
-  .pill.pub{ color:var(--pub); background:var(--pubbg); }
-  .pill.wip{ color:var(--wip); background:var(--wipbg); }
-  .pill.idea{ color:var(--idea); background:var(--ideabg); }
-  .pill.ready{ color:var(--amber); background:var(--amberbg); }
-  .card{ border-inline-start-width:3px; }
-  .card.pub{ border-inline-start-color:var(--pub); }
-  .card.wip{ border-inline-start-color:var(--wip); }
-  .card.idea{ border-inline-start-color:var(--idea); }
-  .chip.idea b{ color:var(--idea); }
-  .empty{ color:#cfcac2; font-size:11px; text-align:center; padding:12px 0; }
-  footer{ color:var(--muted); font-size:11px; margin-top:14px; }
+  footer{ color:var(--ink-soft); font-size:12px; margin-top:14px; }
 </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>ליינאפ שבועי — המקום הכי חם בגיהנום</h1>
+      <h1>ליינאפ שבועי</h1>
       <div class="sub" id="sub">טוען מנושן…</div>
     </div>
     <div class="filters">
-      <label class="chip pub"><input type="checkbox" id="fPub" checked> פורסם <b id="cPub">0</b></label>
-      <label class="chip wip"><input type="checkbox" id="fWip" checked> בעבודה <b id="cWip">0</b></label>
-      <label class="chip idea"><input type="checkbox" id="fIdea" checked> רעיונות <b id="cIdea">0</b></label>
+      <label class="chip pub"><input type="checkbox" id="fPub" checked> <span class="st pub"></span> פורסם <b id="cPub">0</b></label>
+      <label class="chip wip"><input type="checkbox" id="fWip" checked> <span class="st wip"></span> בעבודה <b id="cWip">0</b></label>
+      <label class="chip idea"><input type="checkbox" id="fIdea" checked> <span class="st idea"></span> רעיונות <b id="cIdea">0</b></label>
     </div>
   </header>
   <div class="nav">
@@ -96,12 +96,12 @@
   </div>
   <div id="modal" hidden>
     <div class="mbox">
-      <h2>רעיון / תחקיר חדש — נפתח ישירות בנושן</h2>
+      <h2>רעיון או תחקיר חדש, נפתח ישירות בנושן</h2>
       <input type="text" id="mName" placeholder="שם האייטם / הרעיון *">
-      <textarea id="mDesc" rows="3" placeholder="תקציר — מה הסיפור, מקור, למה חשוב (לא חובה)"></textarea>
+      <textarea id="mDesc" rows="3" placeholder="תקציר: מה הסיפור, מקור, למה חשוב (לא חובה)"></textarea>
       <div class="mrow">
-        <select id="mWriter"><option value="">— כתב/ת —</option></select>
-        <select id="mType"><option value="">— סוג —</option></select>
+        <select id="mWriter"><option value="">כתב/ת</option></select>
+        <select id="mType"><option value="">סוג</option></select>
         <input type="date" id="mDate" title="תאריך יעד (לא חובה)">
       </div>
       <div class="mact">
@@ -137,12 +137,14 @@ let toastT; function toast(msg){ const el=document.getElementById('toast'); el.t
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2200); }
 function ymd(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 function dm(x){return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0');}
-function pill(s){return s===PUB?'<span class="pill pub">פורסם</span>':s==='רעיון'?'<span class="pill idea">רעיון</span>':s===READY?'<span class="pill ready">מוכן לפרסום</span>':'<span class="pill wip">'+esc(s||'בעבודה')+'</span>';}
+const SIGN=s=>s===PUB?'pub':s==='רעיון'?'idea':s===READY?'ready':'wip';
+function sign(s){return '<span class="st '+SIGN(s)+'" aria-hidden="true"></span>';}
+function pill(s){return '<span class="pill">'+sign(s)+esc(s||'בעבודה')+'</span>';}
 function cat(s){return s===PUB?'pub':(s==='רעיון'?'idea':'wip');}
 const STATUSES=['רעיון','איסוף','תחקיר','כתיבה','עריכה','מוכן לפרסום','פורסם','ארכיון'];
 const WRITERS=['סיון תהל','דור זומר','רויטל חובל','אילי פארי','שקד אורבך','יהודה רחנייב'];
 function statusSel(s){return '<select class="selStatus">'+STATUSES.map(o=>'<option'+(o===s?' selected':'')+'>'+o+'</option>').join('')+(STATUSES.includes(s)?'':'<option selected>'+esc(s)+'</option>')+'</select>';}
-function writerSel(w){return '<select class="selWriter"><option value=""'+(!w?' selected':'')+'>— כתב —</option>'+WRITERS.map(o=>'<option'+(o===w?' selected':'')+'>'+o+'</option>').join('')+'</select>';}
+function writerSel(w){return '<select class="selWriter"><option value=""'+(!w?' selected':'')+'>כתב/ת</option>'+WRITERS.map(o=>'<option'+(o===w?' selected':'')+'>'+o+'</option>').join('')+'</select>';}
 function parseRes(res){
   try{
     if(!res) return null;
@@ -182,22 +184,22 @@ function draw(){
     const k=ymd(dt);
     const list=DATA.filter(r=>r.d===k && r.s!==ARCH).sort((a,b)=>ORD[cat(a.s)]-ORD[cat(b.s)]);
     const col=document.createElement('div'); col.className='col'+(k===todayY?' today':''); col.dataset.date=k;
-    col.innerHTML='<div class="colh'+(k===todayY?' today':'')+'">'+DOW[i]+'<b>'+dm(dt)+'</b></div>';
+    col.innerHTML='<div class="colh'+(k===todayY?' today':'')+'">'+DOW[i]+(k===todayY?' · היום':'')+'<b>'+dm(dt)+'</b></div>';
     let any=false;
     list.forEach(r=>{const c2=cat(r.s);
       if(c2==='pub')cPub++; else if(c2==='idea')cIdea++; else cWip++;
       if(c2==='pub'&&!showPub)return; if(c2==='wip'&&!showWip)return; if(c2==='idea'&&!showIdea)return; any=true;
       const id=pid(r.url);
-      const metaHtml=id?(statusSel(r.s)+writerSel(r.w)):pill(r.s);
+      const metaHtml=id?(sign(r.s)+statusSel(r.s)+writerSel(r.w)):pill(r.s);
       col.insertAdjacentHTML('beforeend','<div class="card '+c2+'"'+(id?' draggable="true" data-id="'+id+'"':'')+'><a href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.name)+'</a><div class="meta">'+metaHtml+(r.t?'<span class="typ">'+esc(r.t)+'</span>':'')+'</div></div>');
     });
-    if(!any) col.insertAdjacentHTML('beforeend','<div class="empty">—</div>');
+    if(!any) col.insertAdjacentHTML('beforeend','<div class="empty">אין פריטים</div>');
     grid.appendChild(col);
   });
   document.getElementById('cPub').textContent=cPub; document.getElementById('cWip').textContent=cWip;
   document.getElementById('cIdea').textContent=cIdea;
   const label=weekOffset===0?'השבוע':weekOffset===-1?'שבוע שעבר':weekOffset===1?'שבוע הבא':(weekOffset<0?Math.abs(weekOffset)+' שבועות אחורה':weekOffset+' שבועות קדימה');
-  document.getElementById('range').textContent=label+' · '+dm(days[0])+'–'+dm(days[6]);
+  document.getElementById('range').textContent=label+' · '+dm(days[0])+' עד '+dm(days[6]);
   document.getElementById('sub').textContent=cPub+' פורסמו · '+cWip+' בעבודה · '+cIdea+' רעיונות';
 }
 fPub.addEventListener('change',draw); fWip.addEventListener('change',draw); fIdea.addEventListener('change',draw);
@@ -213,8 +215,8 @@ async function moveItem(id,newDate){
     const res=await window.cowork.callMcpTool(UPDATE,{page_id:id, command:'update_properties',
       properties:{'date:תאריך פרסום:start':newDate,'date:תאריך פרסום:is_datetime':0}});
     if(res && res.isError) throw new Error('mcp');
-    toast('עודכן ✓ → '+newDate.split('-').reverse().slice(0,2).join('/'));
-  }catch(e){ it.d=old; draw(); toast('שגיאה — התאריך לא עודכן בנושן'); }
+    toast('עודכן ל-'+newDate.split('-').reverse().slice(0,2).join('/'));
+  }catch(e){ it.d=old; draw(); toast('שגיאה: התאריך לא עודכן בנושן'); }
 }
 const gridEl=document.getElementById('grid');
 gridEl.addEventListener('dragstart',e=>{ if(e.target.closest('select')){ e.preventDefault(); return; } const c=e.target.closest('.card'); if(c&&c.dataset.id){ e.dataTransfer.setData('text/plain',c.dataset.id); e.dataTransfer.effectAllowed='move'; c.classList.add('dragging'); }});
@@ -223,12 +225,12 @@ gridEl.addEventListener('change',async e=>{
   const it=DATA.find(r=>pid(r.url)===id); if(!it) return;
   if(sel.classList.contains('selStatus')){
     const old=it.s, nv=sel.value; if(nv===old) return; it.s=nv; toast('מעדכן סטטוס…');
-    try{ const res=await window.cowork.callMcpTool(UPDATE,{page_id:id,command:'update_properties',properties:{'Status':nv}}); if(res&&res.isError) throw 0; toast('סטטוס עודכן ✓'); draw(); }
-    catch(_){ it.s=old; sel.value=old; toast('שגיאה — הסטטוס לא עודכן'); }
+    try{ const res=await window.cowork.callMcpTool(UPDATE,{page_id:id,command:'update_properties',properties:{'Status':nv}}); if(res&&res.isError) throw 0; toast('סטטוס עודכן'); draw(); }
+    catch(_){ it.s=old; sel.value=old; toast('שגיאה: הסטטוס לא עודכן'); }
   } else if(sel.classList.contains('selWriter')){
     const old=it.w, nv=sel.value; if(nv===old) return; it.w=nv; toast('מעדכן כתב…');
-    try{ const res=await window.cowork.callMcpTool(UPDATE,{page_id:id,command:'update_properties',properties:{'כתב/ת':nv||null}}); if(res&&res.isError) throw 0; toast('כתב עודכן ✓'); }
-    catch(_){ it.w=old; sel.value=old; toast('שגיאה — הכתב לא עודכן'); }
+    try{ const res=await window.cowork.callMcpTool(UPDATE,{page_id:id,command:'update_properties',properties:{'כתב/ת':nv||null}}); if(res&&res.isError) throw 0; toast('כתב עודכן'); }
+    catch(_){ it.w=old; sel.value=old; toast('שגיאה: הכתב לא עודכן'); }
   }
 });
 gridEl.addEventListener('dragend',e=>{ const c=e.target.closest('.card'); if(c) c.classList.remove('dragging'); });
@@ -263,8 +265,8 @@ mSave.onclick=async()=>{
     if(!url) throw new Error('create');
     DATA.push({d:mDate.value||'', name:name, w:mWriter.value||'', t:mType.value||'', s:'רעיון', url:url});
     modal.hidden=true; draw();
-    toast(mDate.value?'נפתח בנושן ✓':'נפתח בנושן ✓ (ללא תאריך — בתצוגת הלידים)');
-  }catch(e){ toast('שגיאה — לא נוצר בנושן'); }
+    toast(mDate.value?'נפתח בנושן':'נפתח בנושן (ללא תאריך, בתצוגת הלידים)');
+  }catch(e){ toast('שגיאה: לא נוצר בנושן'); }
   mSave.disabled=false;
 };
 
@@ -276,7 +278,7 @@ draw();
       document.getElementById('foot').textContent='נתונים חיים מדאטהבייס Investigations · לחיצה על Reload בראש החלון מרעננת.';
     }
   }catch(e){
-    document.getElementById('foot').textContent='לא הצלחתי לשלוף חי מנושן כרגע — מוצג צילום מצב של השבוע. נסה Reload.';
+    document.getElementById('foot').textContent='לא הצלחתי לשלוף חי מנושן כרגע. מוצג צילום מצב של השבוע. נסה Reload.';
   }
 })();
 </script>
